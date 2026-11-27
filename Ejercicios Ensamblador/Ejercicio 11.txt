@@ -1,0 +1,37 @@
+; Ejercicio 11
+; 1. Un cliente compra 4 veces el mismo producto, el costo del producto es una variable.
+; 2. Si el total por los 4 productos es menor de 60, entonces imprime "No hay descuento".
+; 3. En caso de que sea mayor o igual a 60 (>= 60) entonces descuenta 10 e imprime el total.
+; 4. Por ultimo un mensaje de "Vuelva pronto".
+
+.Const
+.Data?
+	ResEnTexto Byte 5 Dup(?)        ; Buffer para el precio final
+.Data
+	resultado DWord 0H
+	titulo Byte "Gestor de descuentos", 0
+	producto DWord 078              ; Precio base (78 en decimal)
+	multi DWord 4H                  ; Cantidad de productos (4)
+	descuento DWord 0AH             ; Monto a descontar (10 en decimal)
+	sinDescuento  Byte "no hay descuento", 0
+	adios Byte "vuelva pronto", 0
+.Code
+start:
+	Mov Eax, producto
+	IMul Eax, multi                 ; Calcula el total bruto (78 * 4 = 312)
+	Sub Eax, descuento              ; Aplica el descuento (312 - 10 = 302)
+	Mov resultado, Eax              ; Guarda el monto final
+	Cmp Eax, 046H                   ; Compara contra el umbral mínimo (70 en decimal)
+	Jl discount                     ; Si es menor a 70, salta al aviso sin descuento
+
+	Invoke dwtoa, resultado, Addr ResEnTexto
+	Invoke MessageBox, 0, Addr ResEnTexto, Addr titulo, MB_OK
+	Jmp salida                      ; Brinca el mensaje de 'sinDescuento'
+
+discount:
+	Invoke MessageBox, 0, Addr sinDescuento, Addr titulo, MB_OK
+
+salida:
+	Invoke MessageBox, 0, Addr adios, Addr titulo, MB_OK
+	Invoke ExitProcess, 0
+End start

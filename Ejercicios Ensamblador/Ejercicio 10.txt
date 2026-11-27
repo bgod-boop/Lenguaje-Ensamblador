@@ -1,0 +1,34 @@
+; Ejercicio 10
+; Si una persona es menor de edad imprimir "No puede pasar" y en caso de que 
+; si sea mayor de edad "Si puede pasar".
+
+.Const
+
+.Data?
+
+.Data
+	edad DWord 014                  ; Edad en decimal (14 años)
+	mayor Byte "Si puede pasar", 0
+	menor Byte "No puede pasar", 0
+	adios Byte "Adios", 0
+	filtro Byte "Filtro", 0
+	despedida Byte "Despedida", 0
+.Code
+
+start:
+	Mov Eax, edad
+	Cmp Eax, 012                    ; Compara la edad con el mínimo permitido (12)
+	Jl restriccion                  ; Salta si es menor que 12 (Jump if Less)
+
+	Invoke MessageBox, 0, Addr mayor, Addr filtro, MB_OK
+	Jmp salida                      ; Salta incondicionalmente para evitar el bloque 'restriccion'
+
+restriccion:
+	Invoke MessageBox, 0, Addr menor, Addr filtro, MB_OK
+	Invoke ExitProcess, 0           ; Termina directamente si no cumple la edad
+
+salida:
+	Invoke MessageBox, 0, Addr adios, Addr despedida, MB_OK
+	Invoke ExitProcess, 0
+
+End start

@@ -1,0 +1,26 @@
+; Ejercicio 5: Sumar 3 al valor inicial de Eax y multiplicarlo por 10
+; Ejercicio 5.1: Pasar a variable el valor inicial de Eax
+
+.Const
+
+.Data?
+	ResEnTexto Byte 5 Dup(?)        ; Buffer para el resultado en texto
+
+.Data
+	operador DWord 0AH              ; Factor multiplicador (10 en decimal)
+	resultado DWord 0H
+	titulo Byte "Resultado Multiplicacion", 0
+
+.Code
+
+start:
+	Mov Eax, 2                      ; Carga 2 en EAX
+	Add Eax, 3                      ; Suma 3 (EAX = 5)
+	IMul Eax, operador              ; Multiplica por 10 (EAX = 50)
+	Mov resultado, Eax              ; Guarda el resultado final
+
+	Invoke dwtoa, resultado, Addr ResEnTexto
+	Invoke MessageBox, 0, Addr ResEnTexto, Addr titulo, MB_OK
+	Invoke ExitProcess, 0
+
+End start

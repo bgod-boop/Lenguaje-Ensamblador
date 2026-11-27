@@ -1,0 +1,55 @@
+; Ejercicio 8
+; Un cliente compra 3 productos distintos con diferentes cantidades. Calcula el total:
+; - Producto A: Cantidad = 4, Precio = 25
+; - Producto B: Cantidad = 2, Precio = 60
+; - Producto C: Cantidad = 5, Precio = 15
+
+.Const
+
+.Data?
+	ResEnTexto Byte 5 Dup(?)        ; Buffer para el total convertido a texto
+
+.Data
+	;Producto A: 4 unidades x 25 (19H = 25)
+	cantA	DWord 4
+	precioA DWord 0019H
+
+	;Producto B: 2 unidades x 60 (3CH = 60)
+	cantB	DWord 2
+	precioB DWord 003CH
+
+	;Producto C: 5 unidades x 15 (0FH = 15)
+	cantC	DWord 5
+	precioC DWord 0FH
+
+	totalfinal DWord 0              ; Acumulador en memoria (295 total)
+	titulo Byte "Resultado", 0
+
+.Code
+
+start:
+	;1. Limpiar el acumulador
+	Mov Ebx, 0                      ;EBX=0 (acumulador general)
+
+	;2.Producto A: 4*25=100
+	Mov Eax, cantA
+	IMul Eax, precioA               ;EAX=4*25=100
+	Add Ebx, Eax                    ;EBX=0+100=100
+
+	;3.Producto B: 2*60=120
+	Mov Eax, cantB
+	IMul Eax, precioB               ;EAX=2*60=120
+	Add Ebx, Eax                    ;EBX=100+120=220
+
+	;4.Producto C: 5*15=75
+	Mov Eax, cantC
+	IMul Eax, precioC               ;EAX=5*15=75
+	Add Ebx, Eax                    ;EBX=220+75=295
+
+	Mov totalfinal, Ebx             ;Guarda la suma total en memoria
+
+	Invoke dwtoa, totalfinal, Addr ResEnTexto
+	Invoke MessageBox, 0, Addr ResEnTexto, Addr titulo, MB_OK
+	Invoke ExitProcess, 0
+
+End start

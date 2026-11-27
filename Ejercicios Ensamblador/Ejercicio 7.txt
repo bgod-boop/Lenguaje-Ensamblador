@@ -1,0 +1,30 @@
+; Ejercicio 7: Traduce la siguiente expresion matematica a ensamblador
+; Resultado = ((A * B) + C) - D
+
+.Const
+
+.Data?
+	ResEnTexto Byte 5 Dup(?)        ; Buffer para mostrar el resultado
+
+.Data
+	a DWord 2H ;A=2
+	b DWord 3H ;B=3
+	y DWord 4H ;C=4 (variable y)
+	d DWord 5H ;D=5
+	resultado DWord 0H
+	titulo Byte "Resultado", 0
+
+.Code
+
+start:
+	Mov Eax, a                      ; EAX = 2
+	IMul Eax, b                     ; EAX = 2 * 3 = 6
+	Add Eax, y                      ; EAX = 6 + 4 = 10
+	Sub Eax, d                      ; EAX = 10 - 5 = 5
+	Mov resultado, Eax              ; Almacena el resultado final (5)
+
+	Invoke dwtoa, resultado, Addr ResEnTexto
+	Invoke MessageBox, 0, Addr ResEnTexto, Addr titulo, MB_OK
+	Invoke ExitProcess, 0
+
+End start

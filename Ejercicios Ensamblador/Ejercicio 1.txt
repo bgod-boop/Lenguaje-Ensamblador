@@ -1,0 +1,19 @@
+; Actividad 1: Hola Jhair
+; Crea un nuevo programa que imprima tu nombre.
+
+
+.Const
+
+.Data?
+
+.Data
+	saludo Byte "Hola Marco", 0     ; Mensaje a mostrar (terminado en nulo)
+	titulo Byte "UAN", 0            ; Título de la ventana
+
+.Code
+
+start:
+	Invoke MessageBox, 0, Addr saludo, Addr titulo, MB_OK ; Muestra el cuadro de diálogo
+	Invoke ExitProcess, 0                                 ; Termina el programa correctamente
+
+End start

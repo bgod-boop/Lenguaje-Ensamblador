@@ -1,0 +1,24 @@
+; Ejercicio 4: Multiplicar 2 numeros
+
+.Const
+
+.Data?
+	ResEnTexto Byte 5 Dup(?)        ; Buffer para convertir el resultado a texto
+
+.Data
+	operador DWord 0AH              ; Valor a multiplicar (10 en decimal)
+	resultado DWord 0H              ; Variable para almacenar el producto
+	titulo Byte "Resultado", 0
+
+.Code
+
+start:
+	Mov Eax, 2                      ; Carga el multiplicando inicial (2)
+	IMul Eax, operador              ; Multiplica con signo: EAX = 2 * 10 (20)
+	Mov resultado, Eax              ; Almacena el resultado en memoria
+
+	Invoke dwtoa, resultado, Addr ResEnTexto
+	Invoke MessageBox, 0, Addr ResEnTexto, Addr titulo, MB_OK
+	Invoke ExitProcess, 0
+
+End start

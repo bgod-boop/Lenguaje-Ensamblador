@@ -1,0 +1,44 @@
+; Ejercicio 13
+; 1. Un sensor lee 4 muestras consecutivas de voltaje identicas, cuyo valor base 
+;    esta en una variable muestra. Se calcula la suma total (muestra * 4).
+; 2. Si la suma es exactamente igual a 200 (suma == 200), imprime 
+;    "Voltaje optimo: balance de energia correcto".
+; 3. Si no es igual a 200, imprime "Voltaje fuera de norma" y el voltaje total.
+; 4. Final: Imprimir siempre "Registro guardado en memoria".
+
+.Const
+
+.Data?
+	ResEnTexto Byte 5 Dup(?)        ; Buffer para imprimir el voltaje
+.Data
+	voltaje DWord 50                ; Lectura base de voltaje
+	optimo Byte "Voltaje optimo: balance de energia correcto", 0
+	anormal Byte "Voltaje fuera de lo normal: ", 0
+	adios Byte "Registro guardo en la memoria", 0
+	estatus Byte "Estatus de voltaje", 0
+.Code
+
+start:
+	Mov Eax, voltaje
+	IMul Eax, 4                     ; Multiplica la lectura por 4 (50 * 4 = 200)
+	Mov voltaje, Eax                ; Actualiza la variable en memoria
+	Cmp Eax, 200                    ; Verifica si el voltaje es exactamente 200
+	Je restriccion                  ; Salta si es igual (Jump if Equal)
+
+	; Bloque si el voltaje NO es 200
+	Invoke MessageBox, 0, Addr anormal, Addr estatus, MB_OK
+	Invoke dwtoa, voltaje, Addr ResEnTexto
+	Invoke MessageBox, 0, Addr ResEnTexto, Addr estatus, MB_OK
+	Jmp salida
+
+restriccion:
+	; Bloque si el voltaje ES 200 (óptimo)
+	Invoke MessageBox, 0, Addr optimo, Addr estatus, MB_OK
+	Invoke dwtoa, voltaje, Addr ResEnTexto
+	Invoke MessageBox, 0, Addr ResEnTexto, Addr estatus, MB_OK
+
+salida:
+	Invoke MessageBox, 0, Addr adios, Addr estatus, MB_OK
+	Invoke ExitProcess, 0
+
+End start

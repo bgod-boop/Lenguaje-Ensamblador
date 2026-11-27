@@ -1,0 +1,41 @@
+; Ejercicio 2: Suma de dos numeros
+
+
+
+
+.Const
+    ; Definir valores constantes
+
+.Data?
+    ; Variables sin valor inicial (5 bytes para el texto de resultado)
+    ResEnTexto Byte 5 Dup(?)
+
+.Data
+    ; Variables con valor inicial en hexadecimal
+    nUno      DWord 0AH         ; Valor entero 10 (A en hex)
+    nDos      DWord 0FH         ; Valor entero 15 (F en hex)
+    resultado DWord 0H          ; Variable para guardar el resultado (25)
+
+.Code
+    ; Aquí va la lógica de programación
+
+start:
+    ; Mover dato de la RAM al registro EAX del procesador
+    Mov Eax, nUno
+
+    ; Sumar nDos al registro EAX
+    Add Eax, nDos
+
+    ; Guardar la suma del registro EAX en la variable resultado
+    Mov resultado, Eax
+
+    ; Convertir el número entero a cadena de texto
+    Invoke dwtoa, resultado, Addr ResEnTexto
+
+    ; Muestra la ventana de mensaje con el resultado (sin título personalizado)
+    Invoke MessageBox, 0, Addr ResEnTexto, NULL, MB_OK
+
+    ; Finalizar la ejecución del programa
+    Invoke ExitProcess, 0
+
+End start

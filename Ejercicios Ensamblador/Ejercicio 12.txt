@@ -1,0 +1,39 @@
+; Ejercicio 12
+; 1. Un personaje recibe 3 golpes seguidos. Cada golpe causa un dano distinto. 
+;    Calcula el dano total recibido.
+; 2. Si el dano total es menor a 50 (dano_total < 50), imprime "Armadura intacta".
+; 3. Si el dano total es mayor o igual a 50, resta 10 al total e imprime el total.
+; 4. Final: Imprimir siempre "Estado de combate actualizado".
+
+.Const
+
+.Data?
+
+.Data
+	armadura DWord 0H               ; Contador inicial de daño recibido
+	titulo1 Byte "Armadura intacta", 0
+	titulo2 Byte "Armadura dañada", 0
+	titulo Byte "Estatus de armadura", 0
+	titulo3 Byte "Estado de armadura actualizado", 0
+.Code
+
+start:
+	Mov Eax, armadura
+	Add Eax, 50                     ; Primer impacto (+50)
+	Add Eax, 11                     ; Segundo impacto (+11)
+	Add Eax, 12                     ; Tercer impacto (+12, total = 73)
+	Cmp Eax, 50                     ; Evalúa si el daño acumulado supera el umbral (50)
+
+	Jl damage                       ; Si el daño es menor a 50, salta a 'damage' (intacta)
+
+	Invoke MessageBox, 0, Addr titulo2, Addr titulo, MB_OK ; Muestra armadura dañada
+	Jmp salida
+
+damage:
+	Invoke MessageBox, 0, Addr titulo1, Addr titulo, MB_OK ; Muestra armadura intacta
+
+salida:
+	Invoke MessageBox, 0, Addr titulo3, Addr titulo, MB_OK ; Mensaje final común
+	Invoke ExitProcess, 0
+
+End start

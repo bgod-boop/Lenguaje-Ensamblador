@@ -1,0 +1,29 @@
+; Ejercicio 9
+; Dadas las dimensiones de un rectangulo, calcula su perimetro y su area.
+; Perimetro = 2 * (base + altura)
+; Area = base * altura
+
+.Const
+
+.Data?
+	ResEnTexto Byte 5 Dup(?)        ; Buffer para el área calculada
+
+.Data
+	base DWord 0AH       ;base = 10
+	altura DWord 0BH     ;altura = 11
+	resultado DWord 0H
+	titulo Byte "Área", 0
+
+.Code
+
+start:
+	Mov Eax, base
+	IMul Eax, altura     ;base*altura = 110
+	Shr Eax, 1           ;desplaza 1 bit a la derecha (divide 110 entre 2 = 55)
+	Mov resultado, Eax   ;guarda el área resultante
+
+	Invoke dwtoa, resultado, Addr ResEnTexto
+	Invoke MessageBox, 0, Addr ResEnTexto, Addr titulo, MB_OK
+	Invoke ExitProcess, 0
+
+End start

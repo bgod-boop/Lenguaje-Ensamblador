@@ -1,0 +1,29 @@
+; Ejercicio 3: Suma de cuatro numeros
+
+.Const
+
+.Data?
+	ResEnTexto Byte 5 Dup(?) ; Variables sin valor inicial (5 bytes para el texto de resultado)
+.Data
+	n1 DWord 0AH ;Primer número (10)
+	n2 DWord 0BH ;Segundo número (11)
+	n3 DWord 0CH ;Tercer número (12)
+	n4 DWord 0DH ;Cuarto número (13)
+	resultado DWord 0H ;Lugar donde se almacenará el resultado (46)
+	titulo Byte "Resultado", 0 ;Titulo para la pantalla del resultado
+
+.Code
+
+start:
+	Mov Eax, n1 ;Valor inicial (10)
+	Add Eax, n2 ;Primera acumulación (21)
+	Add Eax, n3 ;Segunda acumulación (33)
+	Add Eax, n4 ;Tercera acumulación (46)
+
+	Mov resultado, Eax ;Guarda el total en memoria
+
+	Invoke dwtoa, resultado, Addr ResEnTexto ;Transforma el entero a texto
+	Invoke MessageBox, 0, Addr ResEnTexto, Addr titulo, MB_OK ;Muestra la ventana con el resultado
+	Invoke ExitProcess, 0 ;Finaliza la ejecución
+
+End start

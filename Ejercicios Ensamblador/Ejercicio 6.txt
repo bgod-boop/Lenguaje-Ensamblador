@@ -1,0 +1,25 @@
+; Ejercicio 6: Restar 3 a 10 con Sub
+
+.Const
+
+.Data?
+	ResEnTexto Byte 5 Dup(?)        ; Buffer para el resultado en texto
+
+.Data
+	op1 DWord 0AH                   ; Minuendo (10 en decimal)
+	op2 DWord 3H                    ; Sustraendo (3 en decimal)
+	resultado DWord 0H
+	titulo Byte "Resultado", 0
+
+.Code
+
+start:
+	Mov Eax, op1                    ; Carga op1 (10) en EAX
+	Sub Eax, op2                    ; Resta op2 (10 - 3 = 7)
+	Mov resultado, Eax              ; Guarda la diferencia
+
+	Invoke dwtoa, resultado, Addr ResEnTexto
+	Invoke MessageBox, 0, Addr ResEnTexto, Addr titulo, MB_OK
+	Invoke ExitProcess, 0
+
+End start

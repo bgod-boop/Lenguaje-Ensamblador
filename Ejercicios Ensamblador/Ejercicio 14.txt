@@ -1,0 +1,45 @@
+; Ejercicio 14
+; 1. Suben 3 personas que tienen distintos pesos. Calcula el peso conjunto.
+; 2. Si el peso acumulado es exactamente igual a 210 (peso_total == 210), imprime 
+;    "Carga de calibracion exacta detectada".
+; 3. Si no es igual a 210, imprime "Carga estandar de operacion" y el peso total.
+; 4. Final: Imprimir siempre "Puertas cerrandose".
+
+.Const
+
+.Data?
+	ResEnTexto Byte 5 Dup(?)        ; Buffer para el peso total en texto
+.Data
+	pTotal Byte "Peso calibrado.", 0
+	msj1 Byte "Carga de calibración exacta detectada", 0
+	msj2 Byte "Carga estándar de operación", 0
+	despedida Byte "Puertas cerrandose", 0
+	desp Byte "Estatus de calibración", 0
+	pesoC DWord 0H                  ; Variable para almacenar la suma de pesos
+
+.Code
+
+start:
+	Mov Eax, 80                     ; Primera carga (80)
+	Add Eax, 80                     ; Segunda carga (+80 = 160)
+	Add Eax, 50                     ; Tercera carga (+50 = 210)
+	Mov pesoC, Eax                  ; Guarda el peso total en memoria
+	Cmp Eax, 210                    ; Compara contra el peso objetivo (210)
+	Je exacto                       ; Si es exactamente 210, salta a 'exacto'
+
+	; Flujo para carga distinta de 210
+	Invoke MessageBox, 0, Addr msj2, Addr pTotal, MB_OK
+	Invoke dwtoa, pesoC, Addr ResEnTexto
+	Invoke MessageBox, 0, Addr ResEnTexto, Addr pTotal, MB_OK
+	Jmp salida
+
+exacto:
+	; Flujo para calibración exacta (210)
+	Invoke MessageBox, 0, Addr msj1, Addr pTotal, MB_OK
+	Invoke dwtoa, pesoC, Addr ResEnTexto
+	Invoke MessageBox, 0, Addr ResEnTexto, Addr pTotal, MB_OK
+
+salida:
+	Invoke MessageBox, 0, Addr despedida, Addr desp, MB_OK
+	Invoke ExitProcess, 0
+End start
